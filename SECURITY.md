@@ -6,8 +6,8 @@ The following versions of **Translate** are currently supported with security an
 
 | Version | Supported |
 | -------- | --------- |
-| 1.0.x (latest release) | ✅ |
-| < 1.0.0 | ❌ |
+| 1.5.x (latest release) | ✅ |
+| < 1.5.0 | ❌ |
 
 ---
 
@@ -34,7 +34,7 @@ When submitting a report, please include:
 
 - Browser name and version (e.g., Chrome 120, Firefox 125)
 - Operating system and version
-- Extension version (e.g., v1.0.0)
+- Extension version (e.g., v1.5.0)
 - Steps to reproduce the vulnerability
 - Target webpage URL or sample HTML snippet (if relevant)
 - Screenshots, logs, or console error messages

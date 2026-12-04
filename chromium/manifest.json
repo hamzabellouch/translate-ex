@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Translate",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "Full webpage translator powered by Google Translate with sleek UI, and live language swapping.",
   "permissions": [
     "storage",
@@ -32,6 +32,12 @@
       "matches": ["<all_urls>"],
       "js": ["content.js"],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/NotoSansArabic.woff2"],
+      "matches": ["<all_urls>"]
     }
   ],
   "icons": {

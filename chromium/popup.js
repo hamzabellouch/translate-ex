@@ -65,7 +65,7 @@ const ALL_LANGUAGES = [
   { code: 'ee', name: 'Ewe', native: 'Eʋegbe', flag: '🇬🇭' },
   { code: 'fo', name: 'Faroese', native: 'Føroyskt', flag: '🇫🇴' },
   { code: 'fj', name: 'Fijian', native: 'Na Vosa Vakaviti', flag: '🇫🇯' },
-  { code: 'fil', name: 'Filipino (Tagalog)', native: 'Filipino', flag: '🇵🇭' },
+  { code: 'tl', name: 'Filipino (Tagalog)', native: 'Filipino', flag: '🇵🇭', aliases: ['fil', 'Tagalog'] },
   { code: 'fi', name: 'Finnish', native: 'Suomi', flag: '🇫🇮' },
   { code: 'fon', name: 'Fon', native: 'Fɔngbe', flag: '🇧🇯' },
   { code: 'fr', name: 'French', native: 'Français', flag: '🇫🇷' },
@@ -202,7 +202,7 @@ const ALL_LANGUAGES = [
   { code: 'ty', name: 'Tahitian', native: 'Reo Tahiti', flag: '🇵🇫' },
   { code: 'tg', name: 'Tajik', native: 'Тоҷикӣ', flag: '🇹🇯' },
   { code: 'ber-Latn', name: 'Tamazight (Latin)', native: 'Tamaziɣt', flag: '<svg class="custom-flag-svg" viewBox="0 0 900 600" width="20" height="14"><rect width="900" height="200" fill="#09c"/><rect y="200" width="900" height="200" fill="#9c3"/><rect y="400" width="900" height="200" fill="#FFE513"/><polygon points="429.68 477.64 458.13 507.72 466.26 97.97 450 80.897" fill="#c03"/><path d="m657.32 515.85l54.471-23.577c-104.88-104.06-165.04-142.28-264.22-144.71-126.02 8.9431-208.13 59.349-243.09 159.35l24.39-4.8778c99.999-123.58 156.91-109.76 220.32-117.07 67.479 2.4391 136.58 46.341 208.13 130.89z" fill="#c03"/><path d="m289.84 93.092l-52.032 13.821c50.406 89.43 122.76 143.9 215.44 147.97 122.76 0.81292 193.49-82.113 242.27-156.91l-41.463 12.195c-78.861 111.38-164.23 115.45-202.44 109.76-64.227-4.8778-117.07-57.723-161.79-126.83z" fill="#c03"/></svg>', aliases: ['Amazigh', 'Berber', 'الأمازيغية', 'امازيغية', 'ber'] },
-  { code: 'ber-Tfng', name: 'Tamazight (Tifinagh)', native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', flag: '<svg class="custom-flag-svg" viewBox="0 0 900 600" width="20" height="14"><rect width="900" height="200" fill="#09c"/><rect y="200" width="900" height="200" fill="#9c3"/><rect y="400" width="900" height="200" fill="#FFE513"/><polygon points="429.68 477.64 458.13 507.72 466.26 97.97 450 80.897" fill="#c03"/><path d="m657.32 515.85l54.471-23.577c-104.88-104.06-165.04-142.28-264.22-144.71-126.02 8.9431-208.13 59.349-243.09 159.35l24.39-4.8778c99.999-123.58 156.91-109.76 220.32-117.07 67.479 2.4391 136.58 46.341 208.13 130.89z" fill="#c03"/><path d="m289.84 93.092l-52.032 13.821c50.406 89.43 122.76 143.9 215.44 147.97 122.76 0.81292 193.49-82.113 242.27-156.91l-41.463 12.195c-78.861 111.38-164.23 115.45-202.44 109.76-64.227-4.8778-117.07-57.723-161.79-126.83z" fill="#c03"/></svg>', aliases: ['Amazigh', 'Berber', 'الأمازيغية', 'تيفيناغ', 'امازيغية', 'zgh'] },
+  { code: 'ber', name: 'Tamazight (Tifinagh)', native: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', flag: '<svg class="custom-flag-svg" viewBox="0 0 900 600" width="20" height="14"><rect width="900" height="200" fill="#09c"/><rect y="200" width="900" height="200" fill="#9c3"/><rect y="400" width="900" height="200" fill="#FFE513"/><polygon points="429.68 477.64 458.13 507.72 466.26 97.97 450 80.897" fill="#c03"/><path d="m657.32 515.85l54.471-23.577c-104.88-104.06-165.04-142.28-264.22-144.71-126.02 8.9431-208.13 59.349-243.09 159.35l24.39-4.8778c99.999-123.58 156.91-109.76 220.32-117.07 67.479 2.4391 136.58 46.341 208.13 130.89z" fill="#c03"/><path d="m289.84 93.092l-52.032 13.821c50.406 89.43 122.76 143.9 215.44 147.97 122.76 0.81292 193.49-82.113 242.27-156.91l-41.463 12.195c-78.861 111.38-164.23 115.45-202.44 109.76-64.227-4.8778-117.07-57.723-161.79-126.83z" fill="#c03"/></svg>', aliases: ['Amazigh', 'Berber', 'الأمازيغية', 'تيفيناغ', 'امازيغية', 'zgh', 'ber-Tfng'] },
   { code: 'ta', name: 'Tamil', native: 'தமிழ்', flag: '🇮🇳' },
   { code: 'tt', name: 'Tatar', native: 'Татарча', flag: '🇷🇺' },
   { code: 'te', name: 'Telugu', native: 'తెలుగు', flag: '🇮🇳' },
@@ -288,8 +288,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   let activeTab = null;
   let defaultLang = 'en';
   let currentTl = defaultLang;
+  let isPageTranslated = false;
 
   const quickLangCodes = new Set(['en', 'ar', 'fr', 'es', 'de', 'tr', 'ru', 'zh-CN', 'ja', 'ko']);
+
+  function setFlagContent(element, flagContent) {
+    element.replaceChildren();
+    if (!flagContent) {
+      element.textContent = '🌐';
+      return;
+    }
+    if (typeof flagContent === 'string' && flagContent.startsWith('<svg')) {
+      const svgMarkup = flagContent.includes('xmlns=')
+        ? flagContent
+        : flagContent.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgMarkup, 'image/svg+xml');
+      const svgEl = doc.documentElement;
+      if (svgEl && svgEl.nodeName.toLowerCase() === 'svg') {
+        element.appendChild(document.importNode(svgEl, true));
+        return;
+      }
+    }
+    element.textContent = flagContent;
+  }
 
   // Arabic Flag Auto-cycle (starts with Morocco, rotates through all 22 Arab nations)
   let arabFlagIndex = 0;
@@ -307,12 +329,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const arIconBoxes = document.querySelectorAll('.capsule-btn[data-lang="ar"] .capsule-icon-box');
     arIconBoxes.forEach((box) => {
-      box.innerHTML = currentFlag;
+      setFlagContent(box, currentFlag);
     });
 
     if (btnOpenMore && btnOpenMore.classList.contains('active') && currentTl === 'ar') {
       const moreIconBox = btnOpenMore.querySelector('.capsule-icon-box');
-      if (moreIconBox) moreIconBox.innerHTML = currentFlag;
+      if (moreIconBox) setFlagContent(moreIconBox, currentFlag);
     }
   }
 
@@ -321,14 +343,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     cycleArabFlag(true);
   }, 1000);
 
-  // Detect navigator system language
-  const browserNavLang = (navigator.language || 'en').split('-')[0].toLowerCase();
-  const foundDefault = ALL_LANGUAGES.find((l) => l.code === browserNavLang || l.code.startsWith(browserNavLang));
+  // Detect navigator system language (prefer exact regional match like zh-TW before base prefix)
+  const rawNavLang = (navigator.language || 'en').toLowerCase();
+  const baseNavLang = rawNavLang.split('-')[0];
+  const foundDefault =
+    ALL_LANGUAGES.find((l) => l.code.toLowerCase() === rawNavLang) ||
+    ALL_LANGUAGES.find((l) => l.code.toLowerCase() === baseNavLang || l.code.toLowerCase().startsWith(`${baseNavLang}-`));
   if (foundDefault) {
     defaultLang = foundDefault.code;
-  }
-  if (labelDefaultLangDesc) {
-    labelDefaultLangDesc.textContent = getLangName(defaultLang);
   }
 
   function setStatus(text, type = 'normal') {
@@ -339,6 +361,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function setTranslatedStateUI(selectedLang) {
+    isPageTranslated = true;
     let matchedQuick = false;
     targetLangButtons.forEach((btn) => {
       if (btn.dataset.lang === selectedLang) {
@@ -349,11 +372,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
 
-    if (selectedLang === defaultLang) {
-      btnDefaultLang.classList.add('active');
-    } else {
-      btnDefaultLang.classList.remove('active');
-    }
+    btnDefaultLang.classList.remove('active');
 
     if (btnOpenMore) {
       const moreIconBox = btnOpenMore.querySelector('.capsule-icon-box');
@@ -363,13 +382,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (langObj) {
           if (labelMoreName) labelMoreName.textContent = `Selected: ${langObj.name}`;
           if (labelMoreDesc) labelMoreDesc.textContent = langObj.native || 'Active Target';
-          if (moreIconBox) moreIconBox.innerHTML = langObj.flag || '🌍';
+          if (moreIconBox) setFlagContent(moreIconBox, langObj.flag || '🌍');
         }
       } else {
         btnOpenMore.classList.remove('active');
         if (labelMoreName) labelMoreName.textContent = 'More Languages';
         if (labelMoreDesc) labelMoreDesc.textContent = '250 Languages (A-Z)';
-        if (moreIconBox) moreIconBox.innerHTML = '🌍';
+        if (moreIconBox) setFlagContent(moreIconBox, '🌍');
       }
     }
 
@@ -385,25 +404,60 @@ document.addEventListener('DOMContentLoaded', async () => {
     setStatus(`✓ Page translated to ${getLangName(selectedLang)}`, 'success');
   }
 
-  function setOriginalStateUI() {
+  function setOriginalStateUI(preserveStatus = false) {
+    isPageTranslated = false;
     targetLangButtons.forEach((btn) => {
       btn.classList.remove('active');
     });
 
-    btnDefaultLang.classList.remove('active');
+    btnDefaultLang.classList.toggle('active', !preserveStatus);
 
     if (btnOpenMore) {
       btnOpenMore.classList.remove('active');
       if (labelMoreName) labelMoreName.textContent = 'More Languages';
       if (labelMoreDesc) labelMoreDesc.textContent = '250 Languages (A-Z)';
       const moreIconBox = btnOpenMore.querySelector('.capsule-icon-box');
-      if (moreIconBox) moreIconBox.innerHTML = '🌍';
+      if (moreIconBox) setFlagContent(moreIconBox, '🌍');
     }
 
     const allItemBtns = languagesListContainer.querySelectorAll('.capsule-btn');
     allItemBtns.forEach((b) => b.classList.remove('active'));
 
-    setStatus('Select a language to translate', 'normal');
+    if (!preserveStatus) {
+      setStatus('Original webpage', 'normal');
+    }
+  }
+
+  function getTabHostname(url) {
+    try {
+      return url ? new URL(url).hostname : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function persistSiteLanguage(url, tl) {
+    const hostname = getTabHostname(url);
+    if (!hostname) return;
+    chrome.runtime.sendMessage({
+      action: 'SET_SITE_LANGUAGE',
+      hostname,
+      sl: 'auto',
+      tl
+    }, () => {
+      void chrome.runtime.lastError;
+    });
+  }
+
+  function clearSiteLanguage(url) {
+    const hostname = getTabHostname(url);
+    if (!hostname) return;
+    chrome.runtime.sendMessage({
+      action: 'CLEAR_SITE_LANGUAGE',
+      hostname
+    }, () => {
+      void chrome.runtime.lastError;
+    });
   }
 
   function persistSettings(tl) {
@@ -435,7 +489,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function renderAllLanguages(filterText = '') {
-    languagesListContainer.innerHTML = '';
+    languagesListContainer.replaceChildren();
     const query = filterText.trim().toLowerCase();
 
     let filtered = ALL_LANGUAGES;
@@ -453,11 +507,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     if (filtered.length === 0) {
-      languagesListContainer.innerHTML = `
-        <div class="no-results-msg">
-          No languages found matching "<strong>${escapeHtml(filterText)}</strong>"
-        </div>
-      `;
+      const noResultsDiv = document.createElement('div');
+      noResultsDiv.className = 'no-results-msg';
+      noResultsDiv.appendChild(document.createTextNode('No languages found matching "'));
+      const strongEl = document.createElement('strong');
+      strongEl.textContent = filterText;
+      noResultsDiv.appendChild(strongEl);
+      noResultsDiv.appendChild(document.createTextNode('"'));
+      languagesListContainer.appendChild(noResultsDiv);
       return;
     }
 
@@ -477,10 +534,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const header = document.createElement('div');
       header.className = 'alpha-letter-badge';
-      header.innerHTML = `
-        <span>${letter}</span>
-        <span class="count">${groups[letter].length}</span>
-      `;
+      const letterSpan = document.createElement('span');
+      letterSpan.textContent = letter;
+      const countSpan = document.createElement('span');
+      countSpan.className = 'count';
+      countSpan.textContent = String(groups[letter].length);
+      header.appendChild(letterSpan);
+      header.appendChild(countSpan);
       groupDiv.appendChild(header);
 
       const grid = document.createElement('div');
@@ -488,16 +548,30 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       for (const lang of groups[letter]) {
         const btn = document.createElement('button');
-        btn.className = `capsule-btn ${lang.code === currentTl ? 'active' : ''}`;
+        btn.className = `capsule-btn ${isPageTranslated && lang.code === currentTl ? 'active' : ''}`;
         btn.dataset.lang = lang.code;
         btn.title = `Translate to ${lang.name}`;
-        btn.innerHTML = `
-          <div class="capsule-icon-box">${lang.flag || '🌐'}</div>
-          <div class="capsule-text-col">
-            <span class="capsule-name">${escapeHtml(lang.name)}</span>
-            <span class="capsule-desc">${escapeHtml(lang.native || lang.code)}</span>
-          </div>
-        `;
+
+        const iconBox = document.createElement('div');
+        iconBox.className = 'capsule-icon-box';
+        setFlagContent(iconBox, lang.flag || '🌐');
+
+        const textCol = document.createElement('div');
+        textCol.className = 'capsule-text-col';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'capsule-name';
+        nameSpan.textContent = lang.name;
+
+        const descSpan = document.createElement('span');
+        descSpan.className = 'capsule-desc';
+        descSpan.textContent = lang.native || lang.code;
+
+        textCol.appendChild(nameSpan);
+        textCol.appendChild(descSpan);
+
+        btn.appendChild(iconBox);
+        btn.appendChild(textCol);
 
         btn.addEventListener('click', () => {
           if (lang.code === 'ar') {
@@ -515,10 +589,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       groupDiv.appendChild(grid);
       languagesListContainer.appendChild(groupDiv);
     }
-  }
-
-  function escapeHtml(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
   renderAllLanguages();
@@ -572,27 +642,32 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   activeTab = await resolveActiveTab();
 
-  // Load stored settings
-  chrome.runtime.sendMessage({ action: 'GET_SETTINGS' }, (res) => {
-    if (chrome.runtime.lastError) return;
-    if (res?.success && res.settings) {
-      if (res.settings.defaultLang) {
-        defaultLang = res.settings.defaultLang;
-        if (labelDefaultLangDesc) {
-          labelDefaultLangDesc.textContent = getLangName(defaultLang);
+  let siteLangForTab = null;
+
+  // Load stored settings first so defaultLang, currentTl & siteLangForTab are ready before querying tab state
+  await new Promise((resolve) => {
+    chrome.runtime.sendMessage({ action: 'GET_SETTINGS' }, (res) => {
+      if (!chrome.runtime.lastError && res?.success && res.settings) {
+        if (res.settings.defaultLang) {
+          defaultLang = res.settings.defaultLang;
+        }
+        if (res.settings.tl) {
+          currentTl = res.settings.tl;
+        }
+        const host = activeTab ? getTabHostname(activeTab.url) : '';
+        if (host && res.settings.siteLanguages && res.settings.siteLanguages[host]?.tl) {
+          siteLangForTab = res.settings.siteLanguages[host].tl;
         }
       }
-      if (res.settings.tl) {
-        currentTl = res.settings.tl;
-      }
-    }
+      resolve();
+    });
   });
 
   // Query active tab state directly from content script and background
   if (activeTab && activeTab.id) {
     if (isRestrictedUrl(activeTab.url)) {
       setStatus('Protected browser page (cannot translate)', 'normal');
-      setOriginalStateUI();
+      setOriginalStateUI(true);
     } else {
       chrome.tabs.sendMessage(activeTab.id, { action: 'GET_PAGE_STATUS' }, (res) => {
         if (chrome.runtime.lastError || !res || !res.success) {
@@ -602,14 +677,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (bgRes?.success && bgRes.state && bgRes.state.isTranslated) {
               currentTl = bgRes.state.tl || currentTl;
               setTranslatedStateUI(currentTl);
+            } else if (siteLangForTab) {
+              triggerPageTranslation(siteLangForTab);
             } else {
               setOriginalStateUI();
             }
           });
         } else {
-          if (res.isTranslated) {
-            currentTl = res.tl || currentTl;
+          if (res.isTranslated || res.isTranslating) {
+            currentTl = res.tl || siteLangForTab || currentTl;
             setTranslatedStateUI(currentTl);
+          } else if (siteLangForTab) {
+            triggerPageTranslation(siteLangForTab);
           } else {
             setOriginalStateUI();
           }
@@ -662,23 +741,45 @@ document.addEventListener('DOMContentLoaded', async () => {
           sl: 'auto',
           tl: tl
         }, (retryRes) => {
-          if (retryRes && retryRes.success) {
+          if (!chrome.runtime.lastError && retryRes && retryRes.success) {
+            persistSiteLanguage(activeTab.url, tl);
             setTranslatedStateUI(tl);
           } else {
             setStatus('Translation failed. Please try again.', 'normal');
-            setOriginalStateUI();
+            setOriginalStateUI(true);
           }
         });
       } else {
+        persistSiteLanguage(activeTab.url, tl);
         setTranslatedStateUI(tl);
       }
     });
   }
 
-  // System Default Button
-  btnDefaultLang.addEventListener('click', () => {
-    triggerPageTranslation(defaultLang);
-  });
+  async function restorePageOriginal() {
+    if (!activeTab || !activeTab.id) {
+      activeTab = await resolveActiveTab();
+      if (!activeTab || !activeTab.id) {
+        setStatus('Could not connect to active tab', 'normal');
+        return;
+      }
+    }
+
+    if (isRestrictedUrl(activeTab.url)) {
+      setStatus('Protected browser page (cannot translate)', 'normal');
+      setOriginalStateUI(true);
+      return;
+    }
+
+    clearSiteLanguage(activeTab.url);
+    chrome.tabs.sendMessage(activeTab.id, { action: 'RESTORE_PAGE_ORIGINAL' }, () => {
+      void chrome.runtime.lastError;
+      setOriginalStateUI();
+    });
+  }
+
+  // Website Default Button (Restore original webpage)
+  btnDefaultLang.addEventListener('click', restorePageOriginal);
 
   // Quick Target Language Buttons
   targetLangButtons.forEach((btn) => {

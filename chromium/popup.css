@@ -11,6 +11,13 @@
   unicode-range: U+1F1E6-1F1FF, U+1F3F4, U+E0062-E007F;
 }
 
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("fonts/NotoSansArabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --primary-blue: #2563eb;
   --primary-blue-hover: #1d4ed8;
@@ -36,7 +43,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Twemoji Country Flags", 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Twemoji Country Flags", 'Inter', "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   user-select: none;
 }
 

@@ -8,7 +8,8 @@ const DEFAULT_SETTINGS = {
   sl: 'auto',
   tl: 'en',
   defaultLang: 'en',
-  autoTranslateSites: []
+  autoTranslateSites: [],
+  siteLanguages: {}
 };
 
 // In-memory tab states: tabId -> { isTranslated: boolean, tl: string, sl: string, title: string, updatedAt: number }
@@ -16,6 +17,19 @@ const tabStates = new Map();
 
 // In-memory translation cache: key `${sl}:${tl}:${text}` -> translatedText
 const translationCache = new Map();
+const MAX_CACHE_SIZE = 3000;
+
+function setTranslationCache(key, value) {
+  if (translationCache.has(key)) {
+    translationCache.delete(key);
+  } else if (translationCache.size >= MAX_CACHE_SIZE) {
+    const oldestKey = translationCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      translationCache.delete(oldestKey);
+    }
+  }
+  translationCache.set(key, value);
+}
 
 // Initialize settings and Context Menus
 chrome.runtime.onInstalled.addListener(() => {
@@ -36,18 +50,91 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   tabStates.delete(tabId);
 });
 
+// Notify content script on SPA URL changes (e.g. history.pushState) when tab is translated
+chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  if (changeInfo.url) {
+    const state = tabStates.get(tabId);
+    if (state && state.isTranslated) {
+      chrome.tabs.sendMessage(tabId, {
+        action: 'SPA_URL_CHANGED',
+        sl: state.sl || 'auto',
+        tl: state.tl || 'en'
+      }, () => {
+        void chrome.runtime.lastError;
+      });
+    }
+  }
+});
+
+// In-memory cache of siteLanguages so immediate refreshes never miss a recent write
+let siteLanguagesCache = null;
+
+function updateSiteLanguage(hostname, sl, tl, callback) {
+  if (!hostname) {
+    if (callback) callback();
+    return;
+  }
+  chrome.storage.sync.get({ siteLanguages: {} }, (data) => {
+    const base = siteLanguagesCache || data.siteLanguages || {};
+    const siteLanguages = Object.assign({}, base);
+    siteLanguages[hostname] = { sl: sl || 'auto', tl: tl || 'en' };
+    siteLanguagesCache = siteLanguages;
+    chrome.storage.sync.set({ siteLanguages }, () => {
+      void chrome.runtime.lastError;
+      if (callback) callback();
+    });
+  });
+}
+
+function clearSiteLanguage(hostname, callback) {
+  if (!hostname) {
+    if (callback) callback();
+    return;
+  }
+  chrome.storage.sync.get({ siteLanguages: {} }, (data) => {
+    const base = siteLanguagesCache || data.siteLanguages || {};
+    const siteLanguages = Object.assign({}, base);
+    delete siteLanguages[hostname];
+    siteLanguagesCache = siteLanguages;
+    chrome.storage.sync.set({ siteLanguages }, () => {
+      void chrome.runtime.lastError;
+      if (callback) callback();
+    });
+  });
+}
+
 // Context menu actions
 chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (!tab || !tab.id) return;
 
   if (info.menuItemId === 'translate-full-page') {
     chrome.storage.sync.get(DEFAULT_SETTINGS, (settings) => {
-      chrome.tabs.sendMessage(tab.id, {
+      const sl = settings.sl || 'auto';
+      const tl = settings.tl || 'en';
+      try {
+        if (tab.url) {
+          const hostname = new URL(tab.url).hostname;
+          updateSiteLanguage(hostname, sl, tl);
+        }
+      } catch (e) {}
+
+      const payload = {
         action: 'START_PAGE_TRANSLATION',
-        sl: settings.sl || 'auto',
-        tl: settings.tl || 'en'
-      }, () => {
-        void chrome.runtime.lastError;
+        sl: sl,
+        tl: tl
+      };
+      chrome.tabs.sendMessage(tab.id, payload, () => {
+        if (chrome.runtime.lastError) {
+          chrome.scripting.executeScript({
+            target: { tabId: tab.id },
+            files: ['content.js']
+          }, () => {
+            if (chrome.runtime.lastError) return;
+            chrome.tabs.sendMessage(tab.id, payload, () => {
+              void chrome.runtime.lastError;
+            });
+          });
+        }
       });
     });
   }
@@ -90,7 +177,7 @@ async function translateGoogleSingle(text, from = 'auto', to = 'en') {
       const detectedLang = data.src || from;
 
       if (translated && translated.trim()) {
-        translationCache.set(cacheKey, translated);
+        setTranslationCache(cacheKey, translated);
         return { translated, detectedLang };
       }
     }
@@ -128,7 +215,7 @@ async function translateGoogleSingle(text, from = 'auto', to = 'en') {
       }
 
       if (translated && translated.trim()) {
-        translationCache.set(cacheKey, translated);
+        setTranslationCache(cacheKey, translated);
         return { translated, detectedLang };
       }
     }
@@ -167,7 +254,7 @@ async function translateGoogleSingle(text, from = 'auto', to = 'en') {
           const detectedLang = inner[0]?.[2] || from;
 
           if (translated && translated.trim()) {
-            translationCache.set(cacheKey, translated);
+            setTranslationCache(cacheKey, translated);
             return { translated, detectedLang };
           }
         }
@@ -277,7 +364,7 @@ async function translateGoogleBatch(texts, from = 'auto', to = 'en') {
 
             const finalStr = trans && trans.trim() ? trans : original;
             results[chunk.indices[idx]] = finalStr;
-            translationCache.set(`${from}:${to}:${original}`, finalStr);
+            setTranslationCache(`${from}:${to}:${original}`, finalStr);
           }
           return;
         }
@@ -364,7 +451,26 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
     case 'GET_SETTINGS': {
       chrome.storage.sync.get(DEFAULT_SETTINGS, (items) => {
+        if (siteLanguagesCache) {
+          items.siteLanguages = Object.assign({}, siteLanguagesCache);
+        } else {
+          siteLanguagesCache = items.siteLanguages || {};
+        }
         sendResponse({ success: true, settings: items });
+      });
+      return true;
+    }
+
+    case 'SET_SITE_LANGUAGE': {
+      updateSiteLanguage(request.hostname, request.sl, request.tl, () => {
+        sendResponse({ success: true });
+      });
+      return true;
+    }
+
+    case 'CLEAR_SITE_LANGUAGE': {
+      clearSiteLanguage(request.hostname, () => {
+        sendResponse({ success: true });
       });
       return true;
     }
