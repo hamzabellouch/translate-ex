@@ -105,7 +105,7 @@ firefox/
 
 
 
-### <a name="Copyright2026"></a> Copyright © 2026
+### <a name="Copyright2027"></a> Copyright © 2027
 
 Thank you for using Translate. For inquiries or collaboration, please contact:  
 hamzabellouchcontact@gmail.com
